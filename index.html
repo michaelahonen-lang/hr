@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AImasterin HR-automaation atlas suomalaisille HR-prosesseille."
+    />
+    <title>HR-automaation atlas — Suomi · AImaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Montserrat:wght@300;400&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="lim">
+        <div class="eyebrow">AImaster Oy · Kartoitusatlas · Q2 2026</div>
+        <h1>HR-automaation<br />atlas — Suomi</h1>
+        <h2>Jokainen prosessi · Jokainen pisteytys · Jokainen polku</h2>
+        <p class="tagline">
+          Sata yksi suomalaista HR-prosessia, jokaiselle automaatiokyvyn
+          pisteytys ykkösestä kymppiin sitä todellisuutta vasten, jossa
+          Tulorekisteri, TES, Kela, GDPR ja EU:n palkka-avoimuusdirektiivi
+          elävät 2026. Sisältö on nyt dataohjattu ja päivitettävissä.
+        </p>
+        <div class="stat-strip" id="statStrip"></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="lim">
+        <div class="section-eyebrow">Lukuohje</div>
+        <h2 class="section-head">Pisteytysasteikko</h2>
+        <p class="section-sub">
+          Jokainen prosessi saa yhden numeron. Numero vastaa yhteen
+          kysymykseen: kuinka realistista tämä on tuottaa suomalaisessa
+          työpaikassa todellista lainsäädäntöä ja järjestelmäkenttää vasten.
+        </p>
+        <div class="legend-grid">
+          <div class="legend-cell s10">
+            <div class="lc-range">9-10</div>
+            <div class="lc-label">Triviaali · Plug-and-Play</div>
+            <div class="lc-desc">Hyllytuote tänään. Vakiokuvio. ROI selvä.</div>
+          </div>
+          <div class="legend-cell s8">
+            <div class="lc-range">7-8</div>
+            <div class="lc-label">Vakio · Selvä kuvio</div>
+            <div class="lc-desc">Vakiintunut toimittajakanta ja kevyt liimakerros.</div>
+          </div>
+          <div class="legend-cell s6">
+            <div class="lc-range">5-6</div>
+            <div class="lc-label">Keskivaikea · Räätälityö</div>
+            <div class="lc-desc">Engineering-työtä, sääntelykitkaa tai hauras integraatio.</div>
+          </div>
+          <div class="legend-cell s4">
+            <div class="lc-range">3-4</div>
+            <div class="lc-label">Vaikea · Päätöksenteon tuki</div>
+            <div class="lc-desc">AI avustaa ihmistä, ei korvaa harkintaa.</div>
+          </div>
+          <div class="legend-cell s2">
+            <div class="lc-range">1-2</div>
+            <div class="lc-label">Käytännössä estetty</div>
+            <div class="lc-desc">Laki, etiikka tai data estää autonomian tänään.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="lim">
+        <div class="section-eyebrow">Yhdellä silmäyksellä</div>
+        <h2 class="section-head">Koko kenttä, yksi näkymä</h2>
+        <p class="section-sub">
+          Mitä kirkkaampi ruutu, sitä automatisoitavampi prosessi. Klikkaa
+          ruutua siirtyäksesi korttiin.
+        </p>
+        <div id="heatmap" class="heatmap"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="lim">
+        <div class="section-eyebrow">Mistä aloittaa · Missä varovaisuutta</div>
+        <h2 class="section-head">Pikavoitot ja kovat esteet</h2>
+        <div class="split">
+          <div class="panel">
+            <h3>12 nopeinta voittoa</h3>
+            <div class="panel-sub">Korkein toteutettavuus ja nopein ROI.</div>
+            <ol id="topwins"></ol>
+          </div>
+          <div class="panel danger">
+            <h3>10 kovinta estettä</h3>
+            <div class="panel-sub">Myydään päätöksenteon tukena, ei autonomiana.</div>
+            <ol id="topblockers"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <span class="tb-label">Klusteri</span>
+        <button class="chip on" data-cluster="all">Kaikki</button>
+        <button class="chip" data-cluster="A">A · Rekrytointi</button>
+        <button class="chip" data-cluster="B">B · Elinkaari</button>
+        <button class="chip" data-cluster="C">C · Palkka</button>
+        <button class="chip" data-cluster="D">D · Työaika</button>
+        <button class="chip" data-cluster="E">E · Suoritus</button>
+        <button class="chip" data-cluster="F">F · Compliance</button>
+        <span class="tb-label score-label">Pisteet</span>
+        <div class="score-range">
+          <button class="sr-pill on" data-score="all">Kaikki</button>
+          <button class="sr-pill" data-score="9">9-10</button>
+          <button class="sr-pill" data-score="7">7-8</button>
+          <button class="sr-pill" data-score="5">5-6</button>
+          <button class="sr-pill" data-score="0">≤4</button>
+        </div>
+        <div class="tb-search">
+          <input type="search" id="search" placeholder="hae prosessia tai työkalua..." />
+        </div>
+        <span class="tb-count" id="count">0 / 0</span>
+      </div>
+    </div>
+
+    <main>
+      <section id="clusters">
+        <div class="lim">
+          <div class="section-eyebrow">Atlas</div>
+          <h2 class="section-head">Kuusi klusteria · <span id="processCount">101</span> prosessia</h2>
+          <p class="section-sub">
+            Klikkaa korttia avataksesi perustelut, pilotin, riskit, säästöt ja
+            työkalut. Suodata näkymää kokouksen aikana yläpalkista.
+          </p>
+          <div id="clusters-render"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="lim">
+          <div class="section-eyebrow">Jos valitset vain yhden polun</div>
+          <h2 class="section-head">90 päivän aloituspelikirja</h2>
+          <div class="playbook">
+            <div class="pb-cell">
+              <div class="pb-num">01</div>
+              <div class="pb-title">Viikot 1-6 · Tukipalvelun selkäranka</div>
+              <p class="pb-text">
+                HR Tier-1 -tukipalvelu, personalmappi, palkkalaskelma-Q&A,
+                sähköinen allekirjoitus ja sairauspoissaolon omailmoitus.
+              </p>
+              <div class="pb-meta">Arvioitu arvo · 40-80 k€ / vuosi · 200 FTE</div>
+            </div>
+            <div class="pb-cell">
+              <div class="pb-num">02</div>
+              <div class="pb-title">Viikot 7-14 · Rahakerros</div>
+              <p class="pb-text">
+                Tulorekisterin täsmäytys, palkka-ajon poikkeamat, kuittien OCR,
+                kilometrikorvaus, päivärahat ja Kelan hakemukset.
+              </p>
+              <div class="pb-meta">Arvioitu arvo · 60-120 k€ / vuosi · 200 FTE</div>
+            </div>
+            <div class="pb-cell">
+              <div class="pb-num">03</div>
+              <div class="pb-title">Viikot 15-26 · Signaalikerros</div>
+              <p class="pb-text">
+                Kehityskeskustelun copilot, eNPS, koulutusmuistutukset,
+                vuosilomaennusteet ja palkkaeron lähtötaso.
+              </p>
+              <div class="pb-meta">Arvioitu arvo · 30-60 k€ / vuosi + riskin välttäminen</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="lim">
+          <div class="section-eyebrow">Taulukkoihmisille</div>
+          <h2 class="section-head">Kaikki prosessit · Tiivis taulukko</h2>
+          <div class="table-actions">
+            <button class="ghost-button" id="downloadCsv">Lataa CSV</button>
+            <button class="ghost-button" id="downloadJson">Lataa JSON</button>
+            <label class="ghost-button file-button">
+              Tuo JSON
+              <input type="file" id="importJson" accept="application/json" />
+            </label>
+            <button class="ghost-button" id="resetData">Palauta oletusdata</button>
+          </div>
+          <div class="table-wrap">
+            <table id="tableview">
+              <thead>
+                <tr>
+                  <th>Klusteri</th>
+                  <th>#</th>
+                  <th>Prosessi</th>
+                  <th>Pisteet</th>
+                  <th>Miksi tämä pisteytys</th>
+                  <th>Työkalut / toimittajat</th>
+                </tr>
+              </thead>
+              <tbody id="tablebody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="lim">
+          <div class="section-eyebrow">Ylläpito</div>
+          <h2 class="section-head">Päivitä sisältö ilman koodimuutosta</h2>
+          <p class="section-sub">
+            Data ladataan tiedostosta <code>src/atlas-data.js</code>. Voit myös
+            tuoda JSON-tiedoston selaimessa, tarkistaa näkymän ja ladata
+            päivitetyn version talteen. Pysyvät tuotantopäivitykset tehdään
+            korvaamalla data samassa skeemassa.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-mark">AImaster Oy · HR-automaation atlas · Suomi</div>
+      <div class="footer-meta">
+        Dataohjattu verkkosivusto · suodatus · haku · lämpökartta · CSV/JSON-vienti
+      </div>
+    </footer>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
