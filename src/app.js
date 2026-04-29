@@ -191,7 +191,7 @@ function renderCard(process) {
       tabindex="0"
     >
       <div class="card-top">
-        <div>
+        <div class="card-heading">
           <div class="card-num">${process.c} · ${String(process.n).padStart(2, "0")}</div>
           <div class="card-title">${escapeHtml(process.t)}</div>
         </div>
